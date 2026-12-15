@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Mount Nebo | Ridge Run</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#11181b;color:#fff;user-select:none;touch-action:none;font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+:root{--lime:#d4fc4c;--ink:#101b1c;--space:clamp(20px,4.9vw,95px);--head:Impact,Haettenschweiler,"Arial Narrow","Arial Black",sans-serif}
+canvas{display:block}#world,#hud,#veil,#interface,#weather{position:absolute;inset:0;width:100%;height:100%}#hud,#weather{pointer-events:none}
+#veil{background:linear-gradient(90deg,rgba(6,17,21,.87) 0%,rgba(6,17,21,.64) 24%,rgba(6,17,21,.04) 64%),linear-gradient(0deg,#071215b8,transparent 28%)}#veil.cover{background:#081214a8;backdrop-filter:blur(8px)}
+button,select{color:inherit;font:inherit;cursor:pointer;border:none;background:none;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:4px}
+header,footer{position:absolute;display:flex;align-items:center;left:var(--space);right:var(--space);justify-content:space-between;z-index:2}header{top:5%}footer{bottom:5%;gap:12px}.brand{display:flex;gap:11px;align-items:center;font-size:19px;letter-spacing:1px;font-style:italic;font-weight:1000}.brand svg{width:48px;height:32px}.actions{display:flex;gap:9px}
+.icon,.secondary,.small,.seg{background:#101b20b8;border:1px solid #ffffff42;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);border-radius:6px}.icon{width:45px;height:45px}.icon svg,.secondary svg,.go svg{width:21px;height:21px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:currentColor}button:hover{filter:brightness(1.09)}.secondary:hover,.icon:hover,.small:hover{background:#263b43}.icon:active,.go:active,.secondary:active{transform:scale(.97)}
+#intro{position:absolute;top:49%;transform:translateY(-50%);left:var(--space)}
+.eyebrow,.meta,.mono{font-size:clamp(12px,1vw,15px);text-transform:uppercase;font-weight:750;letter-spacing:2px}.eyebrow{display:flex;align-items:center;gap:12px;color:#e1ebe6}.eyebrow:before{content:"";display:inline-block;background:var(--lime);width:32px;height:3px}
+h1,h2,p{margin:0}h1{font:normal min(12.25vw,18.4vh)/.89 var(--head);letter-spacing:-.014em;transform:skew(-10deg);width:max-content;margin:3.3vh 0 3vh .07em;filter:drop-shadow(0 4px 16px #0002)}
+em{color:var(--lime);font-style:inherit}h1 em{display:block}
+#routeName{font-size:clamp(17px,1.6vw,25px);font-weight:650;letter-spacing:-.03em}
+.meta{display:flex;align-items:center;gap:15px;color:#e3e8e6;margin-top:1.5vh;letter-spacing:1px}.meta i{width:4px;height:4px;background:var(--lime);border-radius:50%}
+.btnrow{display:flex;align-items:center;gap:12px;margin-top:4.7vh}
+.go,.secondary,.small{height:clamp(49px,7.5vh,68px);padding:0 26px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:750;white-space:nowrap;border-radius:6px}.go{color:var(--ink);background:var(--lime);min-width:clamp(145px,14vw,240px);font-size:18px}.go svg{width:15px;fill:var(--ink)}.small{height:40px;font-size:14px;padding:0 16px}
+.tips{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600;color:#f0f6f4}.tips span{display:flex;align-items:center;gap:5px}
+kbd{display:inline-grid;place-items:center;min-width:25px;padding:2px 5px;height:25px;border-radius:4px;background:#ffffff12;border:1px solid #ffffff6b;color:white;font:650 13px "Segoe UI",sans-serif}kbd:last-of-type{margin-right:3px}
+#credit,a{color:#e6edeb;font-size:12px;text-underline-offset:3px}#credit{padding:6px 0;text-shadow:0 1px 4px black;white-space:nowrap}
+#panel{position:absolute;inset:0;display:grid;place-items:center;padding:16px;pointer-events:auto;z-index:4}
+.box{max-height:94vh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;width:min(480px,95vw);background:linear-gradient(120deg,#17272c,#0c1519);padding:clamp(20px,3vw,44px);border:1px solid #ffffff30;box-shadow:0 30px 120px #0006;border-radius:14px}.box.wide{width:min(925px,95vw)}
+.box h2{font:normal clamp(35px,4vw,65px)/1.2 var(--head);transform:skew(-9deg);text-transform:uppercase;letter-spacing:.5px}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.box p{font-size:16px;line-height:1.45;color:#bccbcb;margin:14px 0}
+.box button{flex-shrink:0}.column{display:flex;flex-direction:column;gap:10px}.column button{width:100%}.box .btnrow{margin-top:21px}.mapgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:25px;margin-top:20px}.mapgrid canvas{width:100%;height:auto}
+.sect{border-radius:5px;text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:650;background:#ffffff09;padding:13px;gap:10px;border:1px solid transparent}.sect:hover,.seg button:hover{background:#ffffff19}.sect.active,.seg .active{border-color:var(--lime);background:#d4fc4c12;color:var(--lime)}.sect span{font-size:13px}
+.seg{overflow:hidden;gap:0}.seg button{padding:9px 15px;font-size:14px;font-weight:600}.toggle{font-size:15px;font-weight:600;margin-top:15px}.thin{font-size:13px!important;color:#a9b7b7!important}.big{font:italic bold 53px/1.1 Arial;margin:22px 0;color:var(--lime)}
+#pad{position:absolute;inset:auto 16px max(12px,env(safe-area-inset-bottom));justify-content:space-between;display:none;pointer-events:none}#pad button{pointer-events:auto;touch-action:none;min-width:clamp(54px,9vw,95px);height:clamp(64px,13vh,100px);font-weight:900;letter-spacing:1px;border-radius:12px;background:#10191d96;border:1.5px solid #fff8;margin-right:6px}#pad .pedal{background:#d4fc4cba;color:#0d1b1f}#pad .press{background:#fff;color:#17232a}#pad svg{width:24px;stroke:currentColor;fill:none;stroke-width:3}
+body.drive #intro,body.drive footer,body.drive .brand,body.drive #veil,[hidden]{display:none!important}body.drive header{top:16px;right:17px;left:auto}body.drive .icon{width:39px;height:39px}
+@media(pointer:coarse),(max-width:760px){body.drive #pad{display:flex}.tips{display:none}footer{justify-content:flex-end}body.drive .actions{gap:5px}body.drive .icon{width:34px;height:34px}body.drive #screenBtn{display:none}}
+@media(max-height:610px) and (min-aspect-ratio:1/1){header{top:4%}.brand{font-size:15px}.brand svg{width:37px}.icon{width:36px;height:36px}#intro{top:52%}h1{font-size:17.5vh;margin:2.4vh 0 2.5vh .08em}.eyebrow{font-size:10px}.btnrow{margin-top:3vh;gap:8px}.go,.secondary{height:42px;min-width:auto;padding:0 18px;font-size:15px}.meta{font-size:11px}.tips{display:none}footer{justify-content:flex-end;bottom:2%}}
+@media(max-width:720px) and (max-aspect-ratio:1/1){#intro{top:15%;transform:none}h1{font-size:min(23vw,12vh);margin:2vh 0 2vh .08em}.brand{font-size:16px}.icon{width:37px;height:37px}.btnrow{margin-top:3vh;gap:8px}.go,.secondary{font-size:16px;padding:0 19px;min-width:auto}.meta{font-size:11px}.eyebrow{font-size:11px}#veil{background:linear-gradient(155deg,#061117c4,#06111750 48%,transparent 68%,#06111794)}.mapgrid{grid-template-columns:1fr;gap:10px}.mapgrid canvas{max-height:26vh;object-fit:contain}.mapgrid .column{gap:6px}.sect{padding:9px}footer{bottom:2%}}
+@media(max-width:350px){#intro .go,#intro .secondary{gap:6px;font-size:14px;padding:0 12px}#routeName{font-size:15px}.brand{font-size:14px}.brand svg{width:34px}.box{padding:15px}.box .go{font-size:15px;padding:0 12px}}
+@media(max-width:950px){.tips{gap:11px;font-size:12px}.tips kbd{font-size:11px;min-width:19px;height:21px}}
+@media(max-width:1000px) and (min-aspect-ratio:1/1){.tips span:last-child{display:none}#intro .go,#intro .secondary{padding:0 15px;gap:8px}}
+@media(min-width:721px) and (max-aspect-ratio:1/1){#intro{top:38%}.btnrow{margin-top:3vh}.tips{display:none}footer{justify-content:flex-end}}
+@media(max-width:720px) and (max-aspect-ratio:1/1){.btnrow{margin-top:2.1vh}#intro .go,#intro .secondary{height:clamp(42px,6.2vh,52px)}h1{font-size:min(23vw,10.35vh)}.box.wide{padding:15px 17px;max-width:calc(100vw - 32px)}.mapgrid{margin-top:12px}.mapgrid p{margin:5px 0 0}.mapgrid canvas{max-height:24vh}}
+</style></head>
+<body><canvas id="world"></canvas><canvas id="weather"></canvas><div id="veil"></div><canvas id="hud"></canvas>
+<div id="interface"><header>
+<div class="brand"><svg viewBox="0 0 54 32" fill="#d4fc4c"><path d="M0 28 19 3h8L8 28zm13 0L32 3h6l16 25H33l-4-6h13l-7-11-13 17z"/></svg>RIDGE RUN</div>
+<div class="actions"><button class="icon" id="cameraBtn" title="Change camera (C)" aria-label="Change camera" hidden></button><button class="icon" id="audioBtn" title="Sound (M)" aria-label="Sound"></button><button class="icon" id="screenBtn" title="Fullscreen (F)" aria-label="Fullscreen"></button><button class="icon" id="pauseBtn" title="Pause (Esc)" aria-label="Pause" hidden></button></div></header>
+<section id="intro"><div class="eyebrow" id="eyebrow">Queensland &nbsp; / &nbsp; Australia</div><h1><span id="titleFirst">MOUNT</span><em id="titleSecond">NEBO</em></h1>
+<p id="routeName">Walkabout Creek to Jollys Lookout</p><div class="meta" id="facts"></div>
+<div class="btnrow"><button id="playBtn" class="go"><svg viewBox="0 0 20 20"><path d="M4 2L17 10 4 18Z"/></svg>Start drive</button><button class="secondary" id="mapBtn"><svg viewBox="0 0 24 24"><path d="M2 5l6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>Stage map</button></div><button class="import-link" id="importBtn"><svg viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 17V3m-5 5 5-5 5 5"/></svg>Import your route<span>GPX / GEOJSON</span></button>
+</section><footer><div class="tips"><span><kbd>W</kbd> Accelerate</span><span><kbd>S</kbd> Brake</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>C</kbd> Camera</span><span><kbd>R</kbd> Recover</span></div><button id="credit">© OpenStreetMap contributors · Credits</button></footer>
+<div id="pad"><div><button data-key="a" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M17 2L7 12l10 10"/></svg></button><button data-key="d" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M7 2l10 10L7 22"/></svg></button></div><div><button data-key="s">BRAKE</button><button data-key="w" class="pedal">GAS</button></div></div>
+<div id="panel" hidden></div></div>
+<script id="ridge-map" type="application/json">null</script>
+<script>
+'use strict';
+let PATH=__PATH__;
+const NEBO_PATH=PATH;
+__CODE__
+</script></body></html>

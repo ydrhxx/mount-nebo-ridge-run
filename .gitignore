@@ -1,0 +1,29 @@
+# Local settings, credentials and generated files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+*.zip
+.openai/
+.codex/
+.vscode/
+.idea/
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
+/browser-tests.html
+# Private route imports and exported games
+/imports/
+/exports/
+*.gpx
+*.kml
+*.kmz
+*.csv
+*.geojson
+!/maps/mount-nebo.geojson
+*.html
+!/index.html
+!/src/base.html
